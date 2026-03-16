@@ -1,0 +1,179 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center align-items-center min-vh-100">
+        <div class="col-lg-7 col-md-9 register-box">
+
+            <h2 class="text-center mb-4">Organization Registration</h2>
+            {% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-danger">
+        {{ message }}
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+            <form method="POST" action="{% url 'register_user' %}">
+                {% csrf_token %}
+
+                <h5 class="section-title">Organization Details</h5>
+
+                <div class="mb-3">
+                    <label class="form-label">Organization Name</label>
+                    <input type="text" class="form-control" required name="Organization_name">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Organization Address</label>
+                    <textarea class="form-control" rows="2" required name="Organization_Address"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">License Number</label>
+                    <input type="text" class="form-control" onfocus="showLicenseDates()" required name="License_Number">
+                </div>
+
+                <div class="row d-none" id="licenseDates">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Date of Issue</label>
+                        <input type="date" class="form-control" required name="licenseDatesissue">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Date of Expiry</label>
+                        <input type="date" class="form-control" required name="licenseDatesexpirey">
+                    </div>
+                </div>
+
+                <hr>
+                <h5 class="section-title mt-4">Owner Details</h5>
+
+                <div class="mb-3">
+                    <label class="form-label">Owner Name</label>
+                    <input type="text" class="form-control" required name="Owner_name">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Owner Aadhaar No</label>
+                    <input type="text" class="form-control" maxlength="12" required name="Owner_Aadhaar_No">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" required name="email">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Phone No</label>
+                    <input type="tel" class="form-control" maxlength="10" required name="Phone">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Personal Address</label>
+                    <textarea class="form-control" rows="2" required name="Personal_Address"></textarea>
+                </div>
+
+                <hr>
+                <h5 class="section-title mt-4">Login Details</h5>
+
+                <div class="mb-3">
+                    <label class="form-label">User ID</label>
+                    <input type="text" class="form-control" required name="User_id">
+                </div>
+
+                <div class="mb-3 position-relative">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="password" class="form-control"
+                           oninput="showConfirmPassword()" required name="password">
+                    <span class="toggle-eye" onclick="togglePassword('password', this)">👁️</span>
+                </div>
+
+                <div class="mb-3 position-relative d-none" id="confirmPasswordBox">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" id="confirmPassword" class="form-control"
+                           oninput="checkPassword()" required name="confirmPassword">
+                    <span class="toggle-eye" onclick="togglePassword('confirmPassword', this)">👁️</span>
+                    <small class="text-danger d-none" id="passwordError">
+                        Passwords do not match
+                    </small>
+                </div>
+
+                <hr>
+                <h5 class="section-title mt-4">Select Account Type</h5>
+
+                <div class="row user-type-box">
+                    <div class="col-md-6 mb-3">
+                        <div class="user-option">
+                            <input type="radio" name="account_type" id="retailer" value="Retailer" required>
+                            <label for="retailer">Retailer</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <div class="user-option">
+                            <input type="radio" name="account_type" id="wholesaler" value="Wholesaler">
+                            <label for="wholesaler">Wholesaler</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-register">Register</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function showLicenseDates() {
+    document.getElementById("licenseDates").classList.remove("d-none");
+}
+
+function showConfirmPassword() {
+    if (document.getElementById("password").value.length > 0) {
+        document.getElementById("confirmPasswordBox").classList.remove("d-none");
+    }
+}
+
+function togglePassword(id, icon) {
+    const input = document.getElementById(id);
+    if (input.type === "password") {
+        input.type = "text";
+        icon.textContent = "🙈";
+    } else {
+        input.type = "password";
+        icon.textContent = "👁️";
+    }
+}
+
+function checkPassword() {
+    const pass = document.getElementById("password").value;
+    const confirm = document.getElementById("confirmPassword").value;
+    const error = document.getElementById("passwordError");
+
+    if (confirm && pass !== confirm) {
+        error.classList.remove("d-none");
+    } else {
+        error.classList.add("d-none");
+    }
+}
+</script>
+
+</body>
+</html>
